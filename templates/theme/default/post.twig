@@ -1,22 +1,82 @@
 {% extends '@theme/layout.twig' %}
 {% set meta_description = entry.field('excerpt') %}
 
-{% block title %}{{ entry.field('title') }} · {{ site.name }}{% endblock %}
+{% block title %}{{ entry.field('title') }} · CECAM News{% endblock %}
+{% block body_class %}route-news{% endblock %}
 
 {% block content %}
-<article class="wrap">
-    <h1>{{ entry.field('title') }}</h1>
-    <p class="meta">
-        {{ (entry.publishAt ?? entry.createdAt)|date('F j, Y') }}
-        {% if entry.field('author') %} · by {{ entry.field('author') }}{% endif %}
-    </p>
-    {% if entry.field('excerpt') %}
-        <p class="lede">{{ entry.field('excerpt') }}</p>
-    {% endif %}
-    <div class="article-body">
-        {{ entry.field('body')|markdown }}
+
+<section class="section section--paper post-hero">
+    <div class="container">
+        <a class="event-back arrow-link" href="/news">All news <span class="arrow">→</span></a>
+
+        <div class="post-hero__head">
+            <div class="mono-row post-hero__meta">
+                <span class="mono">{{ (entry.publishAt ?? entry.createdAt)|date('d M Y')|upper }}</span>
+                {% if entry.field('kicker') %}
+                    <span class="mono post-hero__kicker">{{ entry.field('kicker')|upper }}</span>
+                {% endif %}
+            </div>
+            <h1 class="post-hero__h">{{ entry.field('title') }}</h1>
+            {% if entry.field('excerpt') %}
+                <p class="post-hero__lede">{{ entry.field('excerpt') }}</p>
+            {% endif %}
+        </div>
     </div>
-    <hr>
-    <p><a href="/blog">← All posts</a></p>
-</article>
+</section>
+
+{% if entry.field('hero_image_url') %}
+<section class="post-hero-img">
+    <div class="container">
+        <figure class="post-hero-fig">
+            <img src="{{ entry.field('hero_image_url') }}" alt="">
+        </figure>
+    </div>
+</section>
+{% endif %}
+
+<section class="section section--paper" style="padding-top:24px;">
+    <div class="container post-body-wrap">
+        <article class="prose post-body">
+            {{ entry.field('body')|markdown }}
+        </article>
+
+        {% if entry.field('author') %}
+            <p class="post-byline mono">— {{ entry.field('author') }}</p>
+        {% endif %}
+
+        <div class="post-back">
+            <a class="arrow-link" href="/news">Back to news <span class="arrow">→</span></a>
+        </div>
+    </div>
+</section>
+
+<style>
+.post-hero { padding-top: clamp(48px, 7vw, 80px); padding-bottom: clamp(32px, 5vw, 56px); }
+.event-back { display: inline-flex; margin-bottom: 32px; color: var(--ink-muted); }
+.event-back .arrow { transform: rotate(180deg); }
+.event-back:hover .arrow { transform: rotate(180deg) translateX(3px); }
+.post-hero__head { max-width: 70ch; }
+.post-hero__meta { margin-bottom: 24px; color: var(--ink-muted); font-size: 0.78rem; letter-spacing: 0.08em; gap: 16px; justify-content: flex-start; }
+.post-hero__kicker { color: var(--cobalt); font-weight: 600; }
+.post-hero__h { font-size: clamp(2.25rem, 5vw, 3.815rem); line-height: 1.05; letter-spacing: -0.025em; max-width: 22ch; margin: 0 0 24px; }
+.post-hero__lede {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 60ch;
+}
+
+.post-hero-img { padding: 0; background: var(--paper); }
+.post-hero-fig { margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; }
+.post-hero-fig img { width: 100%; height: 100%; object-fit: cover; }
+
+.post-body-wrap { display: grid; grid-template-columns: 1fr; }
+.post-body { max-width: 65ch; margin: 0 auto 0 0; padding-top: 16px; }
+.post-byline { max-width: 65ch; margin: 32px 0 0; color: var(--ink-muted); font-size: 0.85rem; letter-spacing: 0.06em; }
+.post-back { max-width: 65ch; margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--hairline); }
+</style>
 {% endblock %}

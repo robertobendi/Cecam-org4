@@ -1,0 +1,280 @@
+{% extends '@theme/layout.twig' %}
+
+{% block title %}Program · CECAM{% endblock %}
+{% block body_class %}route-program{% endblock %}
+
+{% block content %}
+
+{# ─── 01 · Compact hero (paper) ──────────────────────────────────── #}
+<section class="section section--paper program-hero">
+    <div class="container">
+        <div class="mono-row program-hero__meta">
+            <span class="eyebrow eyebrow--muted">2026 · 2027 · upcoming</span>
+            <span class="eyebrow eyebrow--muted">CECAM / Program</span>
+        </div>
+        <h1 class="program-hero__h">The CECAM <em>program</em>.</h1>
+        <p class="program-hero__lede">
+            Every workshop, school, conference, and event we are convening over the next eighteen months. Registration links open as each event approaches.
+        </p>
+
+        <figure class="program-strip">
+            <img src="/uploads/scanning_electron_microscope.jpg" alt="Scanning electron microscope at a CECAM-affiliated laboratory.">
+            <figcaption class="mono program-strip__cap">CECAM-affiliated lab · scanning electron microscope</figcaption>
+        </figure>
+
+        <div class="program-hero__counts mono">
+            {% set workshops = entries|filter(e => e.field('kind') == 'workshop')|length %}
+            {% set schools   = entries|filter(e => e.field('kind') == 'school')|length %}
+            {% set confs     = entries|filter(e => e.field('kind') == 'conference')|length %}
+            {% set others    = entries|filter(e => e.field('kind') == 'other')|length %}
+            <span><strong>{{ workshops }}</strong> Workshops</span>
+            <span><strong>{{ schools }}</strong> Schools</span>
+            <span><strong>{{ confs }}</strong> Conferences</span>
+            <span><strong>{{ others }}</strong> Other events</span>
+        </div>
+    </div>
+</section>
+
+{# ─── 02 · Filter row (sticky) ───────────────────────────────────── #}
+<div class="program-filters">
+    <div class="container program-filters__inner">
+        <div class="filter-group">
+            <span class="eyebrow eyebrow--muted">Type</span>
+            <div class="filter-chips">
+                <a href="#all" class="chip is-active" data-filter="all">All</a>
+                <a href="#workshops" class="chip" data-filter="workshop">Workshops</a>
+                <a href="#schools" class="chip" data-filter="school">Schools</a>
+                <a href="#conferences" class="chip" data-filter="conference">Conferences</a>
+                <a href="#other" class="chip" data-filter="other">Other</a>
+            </div>
+        </div>
+        <div class="filter-group">
+            <span class="eyebrow eyebrow--muted">Open call</span>
+            <a class="pill pill--accent" href="#open-call">Flagship · 17 JUL 2026 →</a>
+        </div>
+    </div>
+</div>
+
+{# ─── 03 · Event list ────────────────────────────────────────────── #}
+<section class="section section--sm section--paper">
+    <div class="container">
+        {% if entries|length == 0 %}
+            <div class="empty">
+                <p>No upcoming events listed. Check back as the Flagship 2027–2028 call closes.</p>
+            </div>
+        {% else %}
+        <ol class="event-list">
+            {% for e in entries %}
+                {% set kind = e.field('kind', 'other') %}
+                {% set status = e.field('status', 'open') %}
+                {% set ds = e.field('date_start') ? e.field('date_start')|date('U') : (e.publishAt ?? e.createdAt) %}
+                {% set de = e.field('date_end') ? e.field('date_end')|date('U') : ds %}
+                <li class="event-row" data-kind="{{ kind }}">
+                    <a class="event-row__link" href="/program/{{ e.slug }}">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">{{ ds|date('d M')|upper }}</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">{{ de|date('d M Y')|upper }}</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">{{ kind|upper }}</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>{{ e.field('location', '—') }}</span>
+                            </div>
+                            <h2 class="event-row__title">{{ e.field('title') }}</h2>
+                            {% if e.field('summary') %}
+                                <p class="event-row__summary">{{ e.field('summary') }}</p>
+                            {% endif %}
+                            <div class="event-row__org mono">
+                                <span>Organisers</span><span>{{ e.field('organisers', '—') }}</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--{{ status }} pill--dot">{{ status|upper }}</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+    </div>
+</section>
+
+{# ─── 04 · Open-call breakout ────────────────────────────────────── #}
+<section class="section section--cobalt" id="open-call">
+    <div class="container">
+        <div class="open-call-block">
+            <div class="open-call-block__copy">
+                <span class="pill pill--accent">OPEN CALL · Flagship 2027–2028</span>
+                <h2 class="open-call-block__h">Propose a workshop, school, or conference.</h2>
+                <p class="open-call-block__p">
+                    The CECAM Flagship call shapes the next biennium of the program. We fund up to 60 events selected from the call — workshops on emerging methodological problems, schools that train the next cohort, conferences that pull the field together.
+                </p>
+                <ul class="open-call-block__rules mono">
+                    <li><span>Submission</span><span>online via the CECAM proposal portal</span></li>
+                    <li><span>Deadline</span><span>17 July 2026 · 23:59 CET</span></li>
+                    <li><span>Notification</span><span>October 2026</span></li>
+                    <li><span>Funding window</span><span>Jan 2027 – Dec 2028</span></li>
+                </ul>
+                <div class="open-call-block__cta">
+                    <a class="btn btn--primary" href="mailto:helpdesk@cecam.org?subject=Flagship%20call%20proposal">Start a proposal <span aria-hidden="true">→</span></a>
+                    <a class="btn btn--outline" href="mailto:helpdesk@cecam.org?subject=Flagship%20call%20question">Ask the scientific committee</a>
+                </div>
+            </div>
+            <aside class="open-call-block__side">
+                <span class="eyebrow eyebrow--muted">What we look for</span>
+                <ul class="open-call-block__criteria">
+                    <li><span class="mono">01</span> A specific methodological problem, not a general topic.</li>
+                    <li><span class="mono">02</span> A genuine bottleneck for the field — not a review of finished work.</li>
+                    <li><span class="mono">03</span> An organiser team able to bring the right twenty researchers into a room.</li>
+                    <li><span class="mono">04</span> A clear plan for the deliverable — a methods paper, a code release, a roadmap document.</li>
+                </ul>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<style>
+.program-hero { padding-top: clamp(64px, 9vw, 96px); padding-bottom: clamp(32px, 4vw, 48px); }
+.program-hero__meta { margin-bottom: 32px; }
+.program-hero__h { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; }
+.program-hero__h em { font-style: italic; color: var(--cobalt); }
+.program-hero__lede { margin-top: 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.4; color: var(--ink-soft); max-width: 60ch; }
+.program-hero__counts {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+}
+.program-hero__counts strong { font-weight: 700; color: var(--ink); font-size: 1.5rem; margin-right: 6px; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+
+.program-filters {
+    position: sticky;
+    top: 72px;
+    z-index: 20;
+    background: var(--paper);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+}
+.program-filters__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+.filter-group { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    text-decoration: none;
+    min-height: 36px;
+    transition: background 160ms, color 160ms, border-color 160ms;
+}
+.chip:hover { border-color: var(--ink); }
+.chip.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.empty { padding: 64px 0; text-align: center; color: var(--ink-muted); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+
+.event-list { list-style: none; padding: 0; margin: 0; counter-reset: ev; }
+.event-row { border-top: 1px solid var(--hairline); }
+.event-row:last-child { border-bottom: 1px solid var(--hairline); }
+.event-row__link {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    gap: 32px;
+    padding: 32px 8px;
+    text-decoration: none;
+    color: var(--ink);
+    align-items: start;
+    transition: background 160ms ease;
+}
+.event-row__link:hover { background: var(--cobalt-soft); }
+@media (max-width: 880px) {
+    .event-row__link { grid-template-columns: 1fr; gap: 16px; padding: 24px 4px; }
+}
+.event-row__date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1.1;
+}
+.event-row__d1 { font-size: 1.5rem; font-weight: 600; letter-spacing: 0.02em; color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+.event-row__d2 { font-size: 0.85rem; color: var(--ink-muted); letter-spacing: 0.04em; }
+.event-row__sep { font-size: 0.85rem; color: var(--ink-muted); }
+.event-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-muted); font-size: 0.78rem; letter-spacing: 0.08em; margin-bottom: 8px; }
+.event-row__kind { color: var(--cobalt); font-weight: 600; }
+.event-row__sepd { color: var(--ink-muted); }
+.event-row__title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 600; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.015em; max-width: 48ch; }
+.event-row__link:hover .event-row__title { color: var(--cobalt); }
+.event-row__summary { color: var(--ink-soft); font-size: 0.975rem; margin: 0 0 16px; max-width: 60ch; }
+.event-row__org { display: flex; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--hairline); font-size: 0.78rem; color: var(--ink-muted); letter-spacing: 0.04em; }
+.event-row__org span:first-child { text-transform: uppercase; }
+.event-row__right { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+@media (max-width: 880px) { .event-row__right { align-items: flex-start; flex-direction: row; gap: 24px; flex-wrap: wrap; } }
+.event-row__cta { color: var(--cobalt); }
+
+.event-row:nth-child(odd) { background: rgba(31, 61, 219, 0.018); }
+
+.open-call-block {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+@media (max-width: 880px) { .open-call-block { grid-template-columns: 1fr; gap: 40px; } }
+.open-call-block__h { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -0.025em; margin: 24px 0 24px; max-width: 18ch; }
+.open-call-block__p { color: rgba(255,255,255,0.86); max-width: 60ch; margin: 0 0 24px; font-size: 1.0625rem; }
+.open-call-block__rules { list-style: none; padding: 0; margin: 0 0 32px; border-top: 1px solid rgba(255,255,255,0.18); }
+.open-call-block__rules li { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.18); font-size: 0.85rem; }
+.open-call-block__rules li span:first-child { color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; }
+.open-call-block__rules li span:last-child { color: var(--paper); }
+.open-call-block__cta { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.open-call-block__side { padding: 32px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; }
+.open-call-block__criteria { list-style: none; padding: 0; margin: 16px 0 0; }
+.open-call-block__criteria li { padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.18); font-size: 0.975rem; line-height: 1.45; color: rgba(255,255,255,0.92); display: grid; grid-template-columns: 32px 1fr; gap: 12px; }
+.open-call-block__criteria li:first-child { border-top: 0; padding-top: 4px; }
+.open-call-block__criteria .mono { color: rgba(255,255,255,0.6); font-size: 0.78rem; letter-spacing: 0.04em; padding-top: 4px; }
+</style>
+
+<script>
+    (function(){
+        var chips = document.querySelectorAll('.chip[data-filter]');
+        var rows = document.querySelectorAll('.event-row[data-kind]');
+        if (!chips.length) return;
+        chips.forEach(function(c){
+            c.addEventListener('click', function(ev){
+                ev.preventDefault();
+                chips.forEach(function(x){ x.classList.remove('is-active'); });
+                c.classList.add('is-active');
+                var filter = c.getAttribute('data-filter');
+                rows.forEach(function(r){
+                    r.style.display = (filter === 'all' || r.getAttribute('data-kind') === filter) ? '' : 'none';
+                });
+            });
+        });
+    })();
+</script>
+{% endblock %}

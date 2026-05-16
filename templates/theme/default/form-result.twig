@@ -1,17 +1,31 @@
 {% extends '@theme/layout.twig' %}
 
-{% block title %}{{ ok ? 'Thanks' : 'Try again' }} · {{ site.name }}{% endblock %}
+{% block title %}{{ ok ? 'Thanks' : 'Try again' }} · CECAM{% endblock %}
+{% block body_class %}route-form{% endblock %}
 
 {% block content %}
-<div class="wrap" style="text-align:center;padding:4rem 0;">
-    {% if ok %}
-        <h1>Thanks for getting in touch.</h1>
-        <p class="lede">We received your message.</p>
-    {% else %}
-        <h1>Something went wrong.</h1>
-        <ul style="display:inline-block;text-align:left;">
-            {% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
-        <p style="margin-top:2rem;"><a href="javascript:history.back()">← Go back</a></p>
-    {% endif %}
-</div>
+<section class="section section--paper formresult">
+    <div class="container">
+        {% if ok %}
+            <span class="eyebrow eyebrow--muted">CECAM · Confirmation</span>
+            <h1 class="formresult__h">Thanks — we received it.</h1>
+            <p class="formresult__lede">Someone at CECAM-HQ will respond from <a href="mailto:helpdesk@cecam.org">helpdesk@cecam.org</a> within two working days.</p>
+            <a class="btn btn--primary" href="/">Back to home <span aria-hidden="true">→</span></a>
+        {% else %}
+            <span class="eyebrow eyebrow--muted">CECAM · Submission error</span>
+            <h1 class="formresult__h">Something went wrong.</h1>
+            <ul class="formresult__errors">
+                {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+            </ul>
+            <a class="btn btn--outline" href="javascript:history.back()">← Go back</a>
+        {% endif %}
+    </div>
+</section>
+<style>
+.formresult { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(64px, 9vw, 120px); }
+.formresult__h { margin-top: 16px; font-size: clamp(2.5rem, 5vw, 3.815rem); line-height: 1.05; letter-spacing: -0.025em; max-width: 18ch; }
+.formresult__lede { font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.4; color: var(--ink-soft); margin: 32px 0; max-width: 56ch; }
+.formresult__errors { list-style: none; padding: 0; margin: 16px 0 32px; }
+.formresult__errors li { padding: 12px 0; border-bottom: 1px solid var(--hairline); color: var(--orange); font-weight: 500; }
+</style>
 {% endblock %}

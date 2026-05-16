@@ -1,9 +1,7 @@
 <?php
 
 return [
-    'app' => [
-        'name'  => 'Pebblestack',
-        'theme' => 'default',
-        'debug' => false,
-    ],
+    'name'  => 'CECAM',
+    'theme' => 'default',
+    'debug' => false,
 ];

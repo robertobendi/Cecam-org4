@@ -1,11 +1,39 @@
 {% extends '@theme/layout.twig' %}
 
-{% block title %}Not found · {{ site.name }}{% endblock %}
+{% block title %}404 · CECAM{% endblock %}
+{% block body_class %}over-cobalt route-404{% endblock %}
 
 {% block content %}
-<div class="wrap empty-state">
-    <h1>404</h1>
-    <p class="lede">That page doesn’t exist — or has been moved.</p>
-    <p><a href="/">Go home →</a></p>
-</div>
+<section class="section section--cobalt notfound">
+    <div class="container">
+        <span class="eyebrow">ERROR · 404</span>
+        <h1 class="notfound__h">
+            That page doesn't<br>
+            <em>exist</em> — at least<br>
+            not here.
+        </h1>
+        <p class="notfound__lede">
+            The address may have moved, or the page was never published. Try the program, the news, or the homepage.
+        </p>
+        <div class="notfound__cta">
+            <a class="btn btn--primary" href="/">Home <span aria-hidden="true">→</span></a>
+            <a class="btn btn--outline" href="/program">Program</a>
+            <a class="btn btn--outline" href="/news">News</a>
+        </div>
+    </div>
+</section>
+
+<style>
+.notfound { padding-top: clamp(72px, 11vw, 144px); padding-bottom: clamp(72px, 11vw, 144px); }
+.notfound__h {
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 24px 0 24px;
+    max-width: 18ch;
+}
+.notfound__h em { font-style: italic; }
+.notfound__lede { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); color: rgba(255,255,255,0.85); max-width: 50ch; margin: 0 0 40px; }
+.notfound__cta { display: flex; flex-wrap: wrap; gap: 16px; }
+</style>
 {% endblock %}

@@ -49,6 +49,13 @@ curl -sS -o /dev/null -w "install: HTTP %{http_code}\n" \
   --data-urlencode "name=${ADMIN_NAME}" \
   --data-urlencode "site_name=${SITE_NAME}" || true
 
+# Seed CECAM content (pages, events, activities, news posts).
+# Idempotent — safe to re-run across exports.
+if [ -f "${ROOT}/scripts/seed-content.php" ]; then
+  echo "Seeding CECAM content..."
+  php "${ROOT}/scripts/seed-content.php" || echo "seed-content: non-fatal failure, continuing"
+fi
+
 rm -rf "${DOCS}"
 mkdir -p "${DOCS}"
 

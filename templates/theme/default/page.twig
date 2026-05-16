@@ -1,13 +1,53 @@
 {% extends '@theme/layout.twig' %}
-{% set meta_description = entry.field('meta_description') %}
+{% set meta_description = entry.field('meta_description') ?: entry.field('lede') %}
 
-{% block title %}{{ entry.field('title') }} · {{ site.name }}{% endblock %}
+{% block title %}{{ entry.field('title') }} · CECAM{% endblock %}
+{% block body_class %}route-{{ entry.slug }}{% endblock %}
 
 {% block content %}
-<article class="wrap">
-    <h1>{{ entry.field('title') }}</h1>
-    <div class="article-body">
-        {{ entry.field('body')|markdown }}
+
+{# Route the page to a dedicated template if one exists for this slug —
+   gives About and Contact bespoke layouts without needing src/ changes. #}
+{% if entry.slug == 'about' %}
+    {% include '@theme/about.twig' %}
+{% elseif entry.slug == 'contact' %}
+    {% include '@theme/contact.twig' %}
+{% else %}
+
+<section class="section section--paper">
+    <div class="container">
+        <div class="page-head">
+            {% if entry.field('eyebrow') %}
+                <span class="eyebrow eyebrow--muted">{{ entry.field('eyebrow')|upper }}</span>
+            {% endif %}
+            <h1 class="page-head__h">{{ entry.field('title') }}</h1>
+            {% if entry.field('lede') %}
+                <p class="page-head__lede">{{ entry.field('lede') }}</p>
+            {% endif %}
+        </div>
+
+        {% if entry.field('body') %}
+            <div class="prose page-body">
+                {{ entry.field('body')|markdown }}
+            </div>
+        {% endif %}
     </div>
-</article>
+</section>
+
+<style>
+.page-head { padding-top: 24px; max-width: 64ch; margin-bottom: 64px; }
+.page-head__h { margin-top: 16px; font-size: clamp(2.5rem, 5.5vw, 3.815rem); line-height: 1.05; letter-spacing: -0.025em; }
+.page-head__lede {
+    margin-top: 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    max-width: 56ch;
+}
+.page-body { margin-top: 32px; }
+</style>
+
+{% endif %}
 {% endblock %}

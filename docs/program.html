@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1F3DDB">
+    <title>Program · CECAM</title>
+            <meta name="description" content="CECAM funds and hosts the workshops, schools, and conferences shaping atomic and molecular simulation across Europe.">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231F3DDB%22/><text x=%2250%22 y=%2268%22 font-family=%22Space Grotesk,sans-serif%22 font-weight=%22700%22 font-size=%2256%22 fill=%22white%22 text-anchor=%22middle%22>C</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cobalt: #1F3DDB;
+            --cobalt-deep: #1A33B8;
+            --cobalt-soft: rgba(31, 61, 219, 0.04);
+            --ink: #0B0F2C;
+            --ink-soft: rgba(11, 15, 44, 0.72);
+            --ink-muted: rgba(11, 15, 44, 0.55);
+            --hairline: rgba(11, 15, 44, 0.12);
+            --hairline-paper: rgba(255, 255, 255, 0.18);
+            --paper: #FFFFFF;
+            --bone: #F2EEE5;
+            --orange: #FF5B2E;
+            --orange-soft: #FFE7DE;
+            --max: 1280px;
+            --gutter-x: 40px;
+            --section-y: 128px;
+            --section-y-sm: 64px;
+        }
+        @media (max-width: 768px) {
+            :root {
+                --gutter-x: 20px;
+                --section-y: 96px;
+                --section-y-sm: 48px;
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--ink);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            overflow-wrap: anywhere;
+            font-feature-settings: 'ss01', 'cv11';
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0;
+            color: inherit;
+        }
+        h1 { font-size: clamp(2.5rem, 5.5vw, 3.815rem); line-height: 1.05; }
+        h2 { font-size: clamp(1.875rem, 3.4vw, 2.441rem); line-height: 1.15; letter-spacing: -0.02em; }
+        h3 { font-size: clamp(1.25rem, 2vw, 1.563rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+        h4 { font-size: 1.125rem; line-height: 1.3; font-weight: 600; }
+
+        p { margin: 0 0 1.25em; }
+        p:last-child { margin-bottom: 0; }
+        ul, ol { margin: 0 0 1.25em; padding-left: 1.25em; }
+        li { margin-bottom: 0.5em; }
+        strong { font-weight: 600; }
+        em { font-style: italic; }
+
+        a { color: var(--cobalt); text-decoration: none; }
+        a:hover { color: var(--cobalt-deep); }
+        a:focus-visible {
+            outline: 2px solid var(--orange);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+        button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+            outline: 2px solid var(--orange);
+            outline-offset: 2px;
+        }
+
+        img, svg { max-width: 100%; height: auto; display: block; }
+        figure { margin: 0; }
+
+        /* ─── Layout helpers ─────────────────────────────────────────── */
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding-left: var(--gutter-x);
+            padding-right: var(--gutter-x);
+        }
+        .section { padding: var(--section-y) 0; }
+        .section--sm { padding: var(--section-y-sm) 0; }
+        .section--cobalt {
+            background: var(--cobalt);
+            color: var(--paper);
+        }
+        .section--cobalt a { color: var(--paper); }
+        .section--cobalt h1, .section--cobalt h2, .section--cobalt h3, .section--cobalt h4 { color: var(--paper); }
+        .section--bone { background: var(--bone); }
+        .section--paper { background: var(--paper); }
+
+        .hairline { height: 1px; background: var(--hairline); border: 0; margin: 0; }
+        .section--cobalt .hairline { background: var(--hairline-paper); }
+
+        /* ─── Mono eyebrow ──────────────────────────────────────────── */
+        .eyebrow {
+            font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            line-height: 1.4;
+            color: inherit;
+            display: inline-block;
+            margin: 0;
+        }
+        .eyebrow--muted { color: var(--ink-muted); }
+        .section--cobalt .eyebrow--muted { color: rgba(255, 255, 255, 0.65); }
+
+        .mono { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-feature-settings: 'tnum'; }
+
+        /* ─── Buttons ───────────────────────────────────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5em;
+            min-height: 48px;
+            padding: 14px 24px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: -0.005em;
+            line-height: 1.1;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 120ms ease-out, background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+            white-space: nowrap;
+        }
+        .btn:active { transform: translateY(1px); }
+
+        .btn--primary { background: var(--cobalt); color: var(--paper); border-color: var(--cobalt); }
+        .btn--primary:hover { background: var(--cobalt-deep); color: var(--paper); border-color: var(--cobalt-deep); }
+        .section--cobalt .btn--primary { background: var(--paper); color: var(--cobalt); border-color: var(--paper); }
+        .section--cobalt .btn--primary:hover { background: var(--bone); color: var(--cobalt); border-color: var(--bone); }
+
+        .btn--outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+        .btn--outline:hover { background: var(--ink); color: var(--paper); }
+        .section--cobalt .btn--outline { color: var(--paper); border-color: var(--paper); }
+        .section--cobalt .btn--outline:hover { background: var(--paper); color: var(--cobalt); }
+
+        .btn--accent { background: var(--orange); color: var(--paper); border-color: var(--orange); }
+        .btn--accent:hover { background: #E64418; border-color: #E64418; color: var(--paper); }
+
+        /* ─── Arrow link ────────────────────────────────────────────── */
+        .arrow-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5em;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2px;
+            transition: gap 200ms ease-out;
+        }
+        .arrow-link:hover { gap: 0.85em; color: inherit; }
+        .arrow-link .arrow { display: inline-block; transition: transform 200ms ease-out; }
+        .arrow-link:hover .arrow { transform: translateX(3px); }
+
+        /* ─── Pills / badges ────────────────────────────────────────── */
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5em;
+            padding: 6px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-radius: 999px;
+            border: 1px solid currentColor;
+            line-height: 1;
+        }
+        .pill--accent {
+            background: var(--orange);
+            color: var(--paper);
+            border-color: var(--orange);
+        }
+        .pill--open { background: var(--orange); color: var(--paper); border-color: var(--orange); }
+        .pill--selected { background: var(--cobalt); color: var(--paper); border-color: var(--cobalt); }
+        .pill--past { background: transparent; color: var(--ink-muted); border-color: var(--hairline); }
+        .pill--closed { background: transparent; color: var(--ink-muted); border-color: var(--hairline); }
+        .section--cobalt .pill--past, .section--cobalt .pill--closed {
+            color: rgba(255, 255, 255, 0.65);
+            border-color: var(--hairline-paper);
+        }
+        .pill--dot::before {
+            content: '';
+            display: inline-block;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* ─── Header ────────────────────────────────────────────────── */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--paper);
+            border-bottom: 1px solid var(--hairline);
+            transition: background 200ms ease;
+        }
+        body.over-cobalt .site-header {
+            background: transparent;
+            border-bottom-color: rgba(255, 255, 255, 0.15);
+        }
+        body.over-cobalt .site-header { color: var(--paper); }
+        body.over-cobalt .site-header .wordmark,
+        body.over-cobalt .site-header .nav-link { color: var(--paper); }
+        body.over-cobalt .site-header .menu-toggle { color: var(--paper); border-color: var(--paper); }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 72px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+        .wordmark {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            text-decoration: none;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .wordmark__dot {
+            width: 10px; height: 10px;
+            background: var(--cobalt);
+            border-radius: 2px;
+        }
+        body.over-cobalt .wordmark__dot { background: var(--paper); }
+
+        .primary-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .primary-nav .nav-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink);
+            text-decoration: none;
+            position: relative;
+            padding: 8px 2px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .primary-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 100%;
+            bottom: 4px;
+            height: 1px;
+            background: currentColor;
+            transition: right 200ms ease-out;
+        }
+        .primary-nav .nav-link:hover::after,
+        .primary-nav .nav-link.is-active::after,
+        body.route-about [data-route="about"]::after,
+        body.route-program [data-route="program"]::after,
+        body.route-activities [data-route="activities"]::after,
+        body.route-news [data-route="news"]::after,
+        body.route-contact [data-route="contact"]::after { right: 0; }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--ink);
+            border-radius: 4px;
+            color: var(--ink);
+            padding: 10px 14px;
+            min-height: 44px;
+            min-width: 44px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* ─── Mobile menu (full-screen cobalt overlay) ──────────────── */
+        @media (max-width: 880px) {
+            .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+            .primary-nav {
+                position: fixed;
+                inset: 0;
+                background: var(--cobalt);
+                color: var(--paper);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: center;
+                gap: 0;
+                padding: 32px var(--gutter-x);
+                transform: translateY(-100%);
+                transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+                visibility: hidden;
+                z-index: 100;
+            }
+            .primary-nav.is-open { transform: translateY(0); visibility: visible; }
+            .primary-nav .nav-link {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: clamp(2rem, 7vw, 3rem);
+                font-weight: 700;
+                color: var(--paper);
+                text-transform: none;
+                letter-spacing: -0.02em;
+                padding: 16px 0;
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+                min-height: 60px;
+            }
+            .primary-nav .nav-link:last-child { border-bottom: 0; }
+            .primary-nav .nav-link::after { display: none; }
+            .primary-nav .mobile-only-cta { margin-top: 24px; }
+            body.menu-open { overflow: hidden; }
+        }
+
+        .header-cta { display: inline-flex; }
+        @media (max-width: 880px) {
+            .header-cta { display: none; }
+        }
+
+        /* ─── Footer ────────────────────────────────────────────────── */
+        .site-footer {
+            background: var(--cobalt);
+            color: var(--paper);
+            padding: var(--section-y-sm) 0 32px;
+            margin-top: 0;
+        }
+        .site-footer a { color: var(--paper); }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 48px;
+        }
+        @media (max-width: 880px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+        }
+        @media (max-width: 540px) {
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+        .footer-grid h4 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 16px;
+        }
+        .footer-grid ul { list-style: none; padding: 0; margin: 0; }
+        .footer-grid li { margin-bottom: 10px; }
+        .footer-grid a {
+            text-decoration: none;
+            color: var(--paper);
+            font-size: 0.95rem;
+            border-bottom: 1px solid transparent;
+            transition: border-color 160ms;
+        }
+        .footer-grid a:hover { border-bottom-color: var(--paper); }
+        .footer-grid address {
+            font-style: normal;
+            line-height: 1.55;
+            font-size: 0.95rem;
+        }
+        .footer-brand .footer-wordmark {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            line-height: 1;
+            letter-spacing: -0.025em;
+            margin-bottom: 16px;
+        }
+        .footer-brand p { font-size: 0.95rem; color: rgba(255, 255, 255, 0.78); max-width: 26ch; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            margin-top: 64px;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .footer-bottom a { color: rgba(255, 255, 255, 0.85); }
+
+        /* ─── Mono row (e.g. eyebrow + meta) ────────────────────────── */
+        .mono-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        /* ─── Article body styling ──────────────────────────────────── */
+        .prose {
+            max-width: 70ch;
+            font-size: 1.0625rem;
+            line-height: 1.65;
+        }
+        .prose h2 { margin: 2.5em 0 0.7em; font-size: clamp(1.5rem, 2.4vw, 1.875rem); }
+        .prose h3 { margin: 2em 0 0.5em; }
+        .prose p, .prose ul, .prose ol, .prose blockquote { margin-bottom: 1.4em; }
+        .prose ul, .prose ol { padding-left: 1.4em; }
+        .prose a { border-bottom: 1px solid currentColor; }
+        .prose a:hover { color: var(--cobalt-deep); }
+        .prose blockquote {
+            margin: 2em 0;
+            padding: 0 0 0 24px;
+            border-left: 2px solid var(--cobalt);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--ink);
+            font-style: normal;
+        }
+        .prose code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bone);
+            padding: 0.1em 0.4em;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .prose pre {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 20px 24px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.9em;
+            line-height: 1.55;
+            margin: 1.5em 0;
+        }
+        .prose pre code { background: transparent; color: inherit; padding: 0; }
+        .prose img { margin: 2em 0; border-radius: 4px; }
+
+        /* ─── Sundry ────────────────────────────────────────────────── */
+        .visually-hidden {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+
+        ::selection { background: var(--cobalt); color: var(--paper); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+    </head>
+<body class="route-program">
+    <a class="visually-hidden" href="program.html#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="wordmark" href="index.html" aria-label="CECAM — home">
+                <span class="wordmark__dot" aria-hidden="true"></span>
+                <span>CECAM</span>
+            </a>
+
+            <button class="menu-toggle"
+                    type="button"
+                    aria-controls="primary-nav"
+                    aria-expanded="false"
+                    aria-label="Open menu">
+                Menu
+            </button>
+
+            <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+                <a class="nav-link" data-route="about" href="about.html">About</a>
+                <a class="nav-link" data-route="program" href="program.html">Program</a>
+                <a class="nav-link" data-route="activities" href="activities.html">Activities</a>
+                <a class="nav-link" data-route="news" href="news.html">News</a>
+                <a class="nav-link" data-route="contact" href="contact.html">Contact</a>
+                <a class="btn btn--accent mobile-only-cta" href="program.html">Submit a proposal</a>
+            </nav>
+
+            <a class="btn btn--accent header-cta" href="program.html">Submit a proposal</a>
+        </div>
+    </header>
+
+    <main id="main">
+        
+<section class="section section--paper program-hero">
+    <div class="container">
+        <div class="mono-row program-hero__meta">
+            <span class="eyebrow eyebrow--muted">2026 · 2027 · upcoming</span>
+            <span class="eyebrow eyebrow--muted">CECAM / Program</span>
+        </div>
+        <h1 class="program-hero__h">The CECAM <em>program</em>.</h1>
+        <p class="program-hero__lede">
+            Every workshop, school, conference, and event we are convening over the next eighteen months. Registration links open as each event approaches.
+        </p>
+
+        <div class="program-hero__counts mono">
+                                                            <span><strong>3</strong> Workshops</span>
+            <span><strong>2</strong> Schools</span>
+            <span><strong>2</strong> Conferences</span>
+            <span><strong>2</strong> Other events</span>
+        </div>
+    </div>
+</section>
+
+<div class="program-filters">
+    <div class="container program-filters__inner">
+        <div class="filter-group">
+            <span class="eyebrow eyebrow--muted">Type</span>
+            <div class="filter-chips">
+                <a href="program.html#all" class="chip is-active" data-filter="all">All</a>
+                <a href="program.html#workshops" class="chip" data-filter="workshop">Workshops</a>
+                <a href="program.html#schools" class="chip" data-filter="school">Schools</a>
+                <a href="program.html#conferences" class="chip" data-filter="conference">Conferences</a>
+                <a href="program.html#other" class="chip" data-filter="other">Other</a>
+            </div>
+        </div>
+        <div class="filter-group">
+            <span class="eyebrow eyebrow--muted">Open call</span>
+            <a class="pill pill--accent" href="program.html#open-call">Flagship · 17 JUL 2026 →</a>
+        </div>
+    </div>
+</div>
+
+<section class="section section--sm section--paper">
+    <div class="container">
+                <ol class="event-list">
+                                                                                            <li class="event-row" data-kind="other">
+                    <a class="event-row__link" href="program/mixed-gen-march-2026.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">18 MAR</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">18 MAR 2026</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">OTHER</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>Online · Zoom</span>
+                            </div>
+                            <h2 class="event-row__title">Mixed-Gen 2026 March session: rare-event sampling for catalysis</h2>
+                                                            <p class="event-row__summary">A one-day online Mixed-Gen session: rare-event sampling methods applied to heterogeneous catalysis, with three talks and a poster session for early-career researchers.</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>CECAM Mixed-Gen committee</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--past pill--dot">PAST</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                                                                                            <li class="event-row" data-kind="workshop">
+                    <a class="event-row__link" href="program/deep-learning-materials-science.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">08 SEP</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">12 SEP 2026</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">WORKSHOP</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>CECAM-HQ, EPFL · Lausanne</span>
+                            </div>
+                            <h2 class="event-row__title">Deep learning in materials science: interpretation, generalization, and the risk of overfitting</h2>
+                                                            <p class="event-row__summary">A focused workshop on the failure modes of machine-learning interatomic potentials — how they extrapolate, where they break, and what the field can do about it.</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>Nicola Marzari, Boris Kozinsky, Anatole von Lilienfeld</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--open pill--dot">OPEN</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                                                                                            <li class="event-row" data-kind="school">
+                    <a class="event-row__link" href="program/picking-flowers-fleu.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">23 SEP</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">27 SEP 2026</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">SCHOOL</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>CECAM-HQ, EPFL · Lausanne</span>
+                            </div>
+                            <h2 class="event-row__title">Picking flowers: hands-on FLEU</h2>
+                                                            <p class="event-row__summary">A practical five-day school on FLEU, the free-energy library for unification of estimators, aimed at PhD students and early postdocs.</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>Camille Scalliet, Markus Müller, Aleks Reinhardt</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--open pill--dot">OPEN</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                                                                                            <li class="event-row" data-kind="conference">
+                    <a class="event-row__link" href="program/spin-orbit-electronic-structure.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">09 NOV</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">13 NOV 2026</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">CONFERENCE</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>CECAM-FR-MOSER · Lyon</span>
+                            </div>
+                            <h2 class="event-row__title">Psi-k / CECAM research conference on spin–orbit interaction in electronic structure</h2>
+                                                            <p class="event-row__summary">The main purpose of this Psi-k/CECAM research conference is to highlight very recent theoretical and computational developments related to the interplay of spin–orbit interaction with electronic structure.</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>Silke Biermann, Igor Mazin, Cesare Franchini</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--open pill--dot">OPEN</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                                                                                            <li class="event-row" data-kind="other">
+                    <a class="event-row__link" href="program/esl-modules-electronic-structure.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">17 FEB</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">28 FEB 2027</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">OTHER</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>CECAM-HQ, EPFL · Lausanne</span>
+                            </div>
+                            <h2 class="event-row__title">Integration of ESL modules into electronic-structure codes</h2>
+                                                            <p class="event-row__summary">Two-week extended-format event for code developers integrating Electronic Structure Library (ESL) modules into their codes — coding mornings, library design afternoons.</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>Yann Pouillon, Volker Blum, Micael Oliveira</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--open pill--dot">OPEN</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                                                                                            <li class="event-row" data-kind="workshop">
+                    <a class="event-row__link" href="program/fracture-amorphous-materials-2027.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">12 APR</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">16 APR 2027</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">WORKSHOP</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>CECAM-HQ, EPFL · Lausanne</span>
+                            </div>
+                            <h2 class="event-row__title">Fracture of amorphous materials across the scales</h2>
+                                                            <p class="event-row__summary">Selected as the 2027 CECAM-Lorentz workshop: a multi-scale workshop on the fracture mechanics of amorphous solids, bridging atomistic, mesoscale, and continuum methods.</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>Maximilian Ries, Sebastian Pfaller, Andrea Giuntoli</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--selected pill--dot">SELECTED</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                                                                                            <li class="event-row" data-kind="workshop">
+                    <a class="event-row__link" href="program/mlff-active-learning-benchmark.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">31 MAY</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">04 JUN 2027</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">WORKSHOP</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>CECAM-DE-MMS · Mainz</span>
+                            </div>
+                            <h2 class="event-row__title">Active learning benchmarks for machine-learning force fields</h2>
+                                                            <p class="event-row__summary">Designing a benchmark suite for active-learning loops in MLFF training — what does a fair, falsifiable comparison even look like in this setting?</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>Klaus-Robert Müller, Stefan Goedecker, Marivi Fernández-Serra</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--open pill--dot">OPEN</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                                                                                            <li class="event-row" data-kind="school">
+                    <a class="event-row__link" href="program/quantum-embedding-correlated-materials.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">12 JUL</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">23 JUL 2027</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">SCHOOL</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>CECAM-IT-SIMUL · Trieste</span>
+                            </div>
+                            <h2 class="event-row__title">Quantum-embedding methods for strongly-correlated materials</h2>
+                                                            <p class="event-row__summary">Two-week graduate school on quantum-embedding methods — DMFT, DMET, EDMFT and their modern descendants — for strongly-correlated electron systems.</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>Massimo Capone, Garnet Chan, Antoine Georges</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--open pill--dot">OPEN</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                                                                                            <li class="event-row" data-kind="conference">
+                    <a class="event-row__link" href="program/biomolecular-simulation-water-frontiers.html">
+                        <div class="event-row__date">
+                            <span class="event-row__d1 mono">04 OCT</span>
+                            <span class="event-row__sep mono">→</span>
+                            <span class="event-row__d2 mono">08 OCT 2027</span>
+                        </div>
+                        <div class="event-row__body">
+                            <div class="event-row__meta mono">
+                                <span class="event-row__kind">CONFERENCE</span>
+                                <span class="event-row__sepd">·</span>
+                                <span>CECAM-NL · Amsterdam</span>
+                            </div>
+                            <h2 class="event-row__title">Biomolecular simulation at the water–protein frontier</h2>
+                                                            <p class="event-row__summary">A research conference on the interplay between explicit water modelling and protein simulation — at the boundary between biophysics and modern force-field development.</p>
+                                                        <div class="event-row__org mono">
+                                <span>Organisers</span><span>Sander Pronk, Charlotte Deane, Modesto Orozco</span>
+                            </div>
+                        </div>
+                        <div class="event-row__right">
+                            <span class="pill pill--open pill--dot">OPEN</span>
+                            <span class="event-row__cta arrow-link">Details <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+                    </ol>
+            </div>
+</section>
+
+<section class="section section--cobalt" id="open-call">
+    <div class="container">
+        <div class="open-call-block">
+            <div class="open-call-block__copy">
+                <span class="pill pill--accent">OPEN CALL · Flagship 2027–2028</span>
+                <h2 class="open-call-block__h">Propose a workshop, school, or conference.</h2>
+                <p class="open-call-block__p">
+                    The CECAM Flagship call shapes the next biennium of the program. We fund up to 60 events selected from the call — workshops on emerging methodological problems, schools that train the next cohort, conferences that pull the field together.
+                </p>
+                <ul class="open-call-block__rules mono">
+                    <li><span>Submission</span><span>online via the CECAM proposal portal</span></li>
+                    <li><span>Deadline</span><span>17 July 2026 · 23:59 CET</span></li>
+                    <li><span>Notification</span><span>October 2026</span></li>
+                    <li><span>Funding window</span><span>Jan 2027 – Dec 2028</span></li>
+                </ul>
+                <div class="open-call-block__cta">
+                    <a class="btn btn--primary" href="mailto:helpdesk@cecam.org?subject=Flagship%20call%20proposal">Start a proposal <span aria-hidden="true">→</span></a>
+                    <a class="btn btn--outline" href="mailto:helpdesk@cecam.org?subject=Flagship%20call%20question">Ask the scientific committee</a>
+                </div>
+            </div>
+            <aside class="open-call-block__side">
+                <span class="eyebrow eyebrow--muted">What we look for</span>
+                <ul class="open-call-block__criteria">
+                    <li><span class="mono">01</span> A specific methodological problem, not a general topic.</li>
+                    <li><span class="mono">02</span> A genuine bottleneck for the field — not a review of finished work.</li>
+                    <li><span class="mono">03</span> An organiser team able to bring the right twenty researchers into a room.</li>
+                    <li><span class="mono">04</span> A clear plan for the deliverable — a methods paper, a code release, a roadmap document.</li>
+                </ul>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<style>
+.program-hero { padding-top: clamp(64px, 9vw, 96px); padding-bottom: clamp(32px, 4vw, 48px); }
+.program-hero__meta { margin-bottom: 32px; }
+.program-hero__h { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; }
+.program-hero__h em { font-style: italic; color: var(--cobalt); }
+.program-hero__lede { margin-top: 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.4; color: var(--ink-soft); max-width: 60ch; }
+.program-hero__counts {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+}
+.program-hero__counts strong { font-weight: 700; color: var(--ink); font-size: 1.5rem; margin-right: 6px; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+
+.program-filters {
+    position: sticky;
+    top: 72px;
+    z-index: 20;
+    background: var(--paper);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+}
+.program-filters__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+.filter-group { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    text-decoration: none;
+    min-height: 36px;
+    transition: background 160ms, color 160ms, border-color 160ms;
+}
+.chip:hover { border-color: var(--ink); }
+.chip.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.empty { padding: 64px 0; text-align: center; color: var(--ink-muted); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+
+.event-list { list-style: none; padding: 0; margin: 0; counter-reset: ev; }
+.event-row { border-top: 1px solid var(--hairline); }
+.event-row:last-child { border-bottom: 1px solid var(--hairline); }
+.event-row__link {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    gap: 32px;
+    padding: 32px 8px;
+    text-decoration: none;
+    color: var(--ink);
+    align-items: start;
+    transition: background 160ms ease;
+}
+.event-row__link:hover { background: var(--cobalt-soft); }
+@media (max-width: 880px) {
+    .event-row__link { grid-template-columns: 1fr; gap: 16px; padding: 24px 4px; }
+}
+.event-row__date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1.1;
+}
+.event-row__d1 { font-size: 1.5rem; font-weight: 600; letter-spacing: 0.02em; color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+.event-row__d2 { font-size: 0.85rem; color: var(--ink-muted); letter-spacing: 0.04em; }
+.event-row__sep { font-size: 0.85rem; color: var(--ink-muted); }
+.event-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-muted); font-size: 0.78rem; letter-spacing: 0.08em; margin-bottom: 8px; }
+.event-row__kind { color: var(--cobalt); font-weight: 600; }
+.event-row__sepd { color: var(--ink-muted); }
+.event-row__title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 600; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.015em; max-width: 48ch; }
+.event-row__link:hover .event-row__title { color: var(--cobalt); }
+.event-row__summary { color: var(--ink-soft); font-size: 0.975rem; margin: 0 0 16px; max-width: 60ch; }
+.event-row__org { display: flex; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--hairline); font-size: 0.78rem; color: var(--ink-muted); letter-spacing: 0.04em; }
+.event-row__org span:first-child { text-transform: uppercase; }
+.event-row__right { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+@media (max-width: 880px) { .event-row__right { align-items: flex-start; flex-direction: row; gap: 24px; flex-wrap: wrap; } }
+.event-row__cta { color: var(--cobalt); }
+
+.event-row:nth-child(odd) { background: rgba(31, 61, 219, 0.018); }
+
+.open-call-block {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+@media (max-width: 880px) { .open-call-block { grid-template-columns: 1fr; gap: 40px; } }
+.open-call-block__h { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -0.025em; margin: 24px 0 24px; max-width: 18ch; }
+.open-call-block__p { color: rgba(255,255,255,0.86); max-width: 60ch; margin: 0 0 24px; font-size: 1.0625rem; }
+.open-call-block__rules { list-style: none; padding: 0; margin: 0 0 32px; border-top: 1px solid rgba(255,255,255,0.18); }
+.open-call-block__rules li { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.18); font-size: 0.85rem; }
+.open-call-block__rules li span:first-child { color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; }
+.open-call-block__rules li span:last-child { color: var(--paper); }
+.open-call-block__cta { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.open-call-block__side { padding: 32px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; }
+.open-call-block__criteria { list-style: none; padding: 0; margin: 16px 0 0; }
+.open-call-block__criteria li { padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.18); font-size: 0.975rem; line-height: 1.45; color: rgba(255,255,255,0.92); display: grid; grid-template-columns: 32px 1fr; gap: 12px; }
+.open-call-block__criteria li:first-child { border-top: 0; padding-top: 4px; }
+.open-call-block__criteria .mono { color: rgba(255,255,255,0.6); font-size: 0.78rem; letter-spacing: 0.04em; padding-top: 4px; }
+</style>
+
+<script>
+    (function(){
+        var chips = document.querySelectorAll('.chip[data-filter]');
+        var rows = document.querySelectorAll('.event-row[data-kind]');
+        if (!chips.length) return;
+        chips.forEach(function(c){
+            c.addEventListener('click', function(ev){
+                ev.preventDefault();
+                chips.forEach(function(x){ x.classList.remove('is-active'); });
+                c.classList.add('is-active');
+                var filter = c.getAttribute('data-filter');
+                rows.forEach(function(r){
+                    r.style.display = (filter === 'all' || r.getAttribute('data-kind') === filter) ? '' : 'none';
+                });
+            });
+        });
+    })();
+</script>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-wordmark">CECAM</div>
+                    <p>Centre Européen de Calcul Atomique et Moléculaire — convening computational science across Europe since 1969.</p>
+                </div>
+
+                <div>
+                    <h4>Headquarters</h4>
+                    <address>
+                        EPFL CECAM<br>
+                        Avenue de Forel 3<br>
+                        BCH 3103<br>
+                        1015 Lausanne, CH
+                    </address>
+                    <p style="margin-top:16px;"><a href="mailto:helpdesk@cecam.org">helpdesk@cecam.org</a></p>
+                </div>
+
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="program.html">Program</a></li>
+                        <li><a href="activities.html">Activities</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Stay in touch</h4>
+                    <ul>
+                        <li><a href="mailto:helpdesk@cecam.org?subject=Mailing%20list%20subscription">Mailing list</a></li>
+                        <li><a href="about.html#careers">Careers</a></li>
+                        <li><a href="about.html#documents">Documents</a></li>
+                        <li><a href="about.html#disclaimer">Disclaimer</a></li>
+                        <li><a href="about.html#privacy">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>EPFL · École Polytechnique Fédérale de Lausanne</div>
+                <div>© 2026 CECAM — All rights reserved</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var toggle = document.querySelector('.menu-toggle');
+            var nav = document.querySelector('#primary-nav');
+            if (!toggle || !nav) return;
+            toggle.addEventListener('click', function () {
+                var open = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!open));
+                toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+                toggle.textContent = open ? 'Menu' : 'Close';
+                nav.classList.toggle('is-open', !open);
+                document.body.classList.toggle('menu-open', !open);
+            });
+            // Close on link tap (mobile)
+            nav.querySelectorAll('a').forEach(function (a) {
+                a.addEventListener('click', function () {
+                    if (window.innerWidth <= 880) {
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open menu');
+                        toggle.textContent = 'Menu';
+                        nav.classList.remove('is-open');
+                        document.body.classList.remove('menu-open');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

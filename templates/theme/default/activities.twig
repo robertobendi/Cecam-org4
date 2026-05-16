@@ -1,0 +1,207 @@
+{% extends '@theme/layout.twig' %}
+
+{% block title %}Activities · CECAM{% endblock %}
+{% block body_class %}over-cobalt route-activities{% endblock %}
+
+{% block content %}
+
+{# ─── 01 · Hero (cobalt, type-only) ──────────────────────────────── #}
+<section class="section section--cobalt activities-hero">
+    <div class="container">
+        <div class="mono-row activities-hero__meta">
+            <span class="eyebrow">YEAR-ROUND · BEYOND THE EVENT CALENDAR</span>
+            <span class="eyebrow eyebrow--muted">CECAM / Activities</span>
+        </div>
+        <h1 class="activities-hero__h">
+            Standing series<br>
+            &amp; <em>prize</em>.
+        </h1>
+        <p class="activities-hero__lede">
+            Between the workshops, schools, and conferences, CECAM runs a number of standing series — recurring lectures, conversations, and prize cycles that build year-round momentum for the field.
+        </p>
+    </div>
+</section>
+
+{# ─── 02 · Numbered list of series ───────────────────────────────── #}
+<section class="section section--paper">
+    <div class="container">
+        {% set series = entries|filter(e => e.field('kind') == 'series') %}
+        {% set ordered = series|sort((a, b) => (a.field('order', 99) <=> b.field('order', 99))) %}
+        <ol class="series-list">
+            {% for s in ordered %}
+                <li class="series-row">
+                    <a class="series-row__link" href="/activities/{{ s.slug }}">
+                        <span class="series-row__num mono">{{ ('0' ~ s.field('order', loop.index))|slice(-2) }}</span>
+                        <div class="series-row__body">
+                            <span class="eyebrow eyebrow--muted series-row__eyebrow">{{ s.field('kind')|upper }} · CECAM</span>
+                            <h2 class="series-row__h">{{ s.field('title') }}</h2>
+                            <p class="series-row__p">{{ s.field('summary') }}</p>
+                        </div>
+                        <div class="series-row__cta">
+                            <span class="arrow-link">Read <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
+
+{# ─── 03 · Alder Prize panel (bone, oversized) ───────────────────── #}
+{% set prize = (entries|filter(e => e.field('kind') == 'prize')|first) %}
+<section class="section section--bone">
+    <div class="container">
+        <div class="prize">
+            <div class="prize__left">
+                <span class="eyebrow eyebrow--muted">06 · Prize</span>
+                <h2 class="prize__h">
+                    Berni J. Alder<br>
+                    CECAM <em>Prize</em>.
+                </h2>
+                <p class="prize__p">
+                    The Berni J. Alder CECAM Prize recognises exceptional contributions to the field of microscopic simulation of matter. Awarded biennially, the prize honours the late Berni J. Alder — one of the founders of molecular dynamics — and consists of a medal, a citation, and a plenary lecture at a CECAM workshop of the laureate's choosing.
+                </p>
+                <ul class="prize__laureates">
+                    <li><span class="mono">2024</span><span>Daan Frenkel · <em>statistical mechanics &amp; soft matter</em></span></li>
+                    <li><span class="mono">2022</span><span>Giulia Galli · <em>first-principles condensed-matter physics</em></span></li>
+                    <li><span class="mono">2020</span><span>Michele Parrinello · <em>ab initio molecular dynamics</em></span></li>
+                </ul>
+                {% if prize %}
+                    <a class="arrow-link" href="/activities/{{ prize.slug }}">Read about the prize <span class="arrow">→</span></a>
+                {% endif %}
+            </div>
+            <aside class="prize__right">
+                <blockquote class="prize__quote">
+                    <p>"What CECAM does, more than fund or convene, is force the field to articulate what its open problems actually are — out loud, for five days, with the people who can move them."</p>
+                    <cite class="mono">— Daan Frenkel · 2024 Alder laureate</cite>
+                </blockquote>
+                <svg class="prize__medal" viewBox="0 0 200 200" aria-hidden="true">
+                    <g>
+                        <circle cx="100" cy="100" r="70" fill="none" stroke="#1F3DDB" stroke-width="2"/>
+                        <circle cx="100" cy="100" r="56" fill="none" stroke="#1F3DDB" stroke-width="1"/>
+                        <circle cx="100" cy="100" r="40" fill="#1F3DDB"/>
+                        <path d="M 100 60 L 110 90 L 140 90 L 116 108 L 124 138 L 100 120 L 76 138 L 84 108 L 60 90 L 90 90 Z" fill="#FFFFFF"/>
+                        <path d="M 30 100 L 100 100 M 100 100 L 170 100 M 100 30 L 100 100 M 100 100 L 100 170" stroke="#0B0F2C" stroke-width="0.5" opacity="0.3"/>
+                    </g>
+                </svg>
+            </aside>
+        </div>
+    </div>
+</section>
+
+{# ─── 04 · Lectures CTA strip ────────────────────────────────────── #}
+<section class="section section--cobalt section--sm">
+    <div class="container">
+        <div class="lectures-cta">
+            <div>
+                <span class="eyebrow eyebrow--muted">Lectures archive</span>
+                <h2 class="lectures-cta__h">Watch back · 200+ CECAM lectures.</h2>
+                <p class="lectures-cta__p">Every lecture in the standing series since April 2015 — recorded, indexed, and free to watch.</p>
+            </div>
+            <a class="btn btn--primary" href="/activities/02-cecam-lectures">Browse the archive <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+
+<style>
+.activities-hero { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(72px, 9vw, 128px); }
+.activities-hero__meta { margin-bottom: 56px; color: rgba(255,255,255,0.75); }
+.activities-hero__h {
+    font-size: clamp(2.75rem, 7vw, 5.96rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 32px;
+    max-width: 16ch;
+}
+.activities-hero__h em { font-style: italic; }
+.activities-hero__lede { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.5; max-width: 60ch; color: rgba(255,255,255,0.85); margin: 0; }
+
+.series-list { list-style: none; padding: 0; margin: 0; }
+.series-row { border-top: 1px solid var(--hairline); }
+.series-row:last-child { border-bottom: 1px solid var(--hairline); }
+.series-row__link {
+    display: grid;
+    grid-template-columns: 100px 1fr 140px;
+    gap: 40px;
+    padding: 40px 8px;
+    text-decoration: none;
+    color: var(--ink);
+    align-items: start;
+    transition: background 160ms ease;
+}
+.series-row__link:hover { background: var(--cobalt-soft); }
+@media (max-width: 880px) {
+    .series-row__link { grid-template-columns: 56px 1fr; gap: 16px; padding: 32px 4px; }
+    .series-row__cta { display: none; }
+}
+.series-row__num {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cobalt);
+    padding-top: 4px;
+}
+.series-row__eyebrow { display: block; margin-bottom: 8px; }
+.series-row__h {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    max-width: 22ch;
+}
+.series-row__link:hover .series-row__h { color: var(--cobalt); }
+.series-row__p { color: var(--ink-soft); font-size: 1rem; margin: 0; max-width: 60ch; }
+.series-row__cta { padding-top: 8px; color: var(--cobalt); text-align: right; }
+
+.prize {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+@media (max-width: 880px) { .prize { grid-template-columns: 1fr; gap: 48px; } }
+.prize__h {
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 16px 0 24px;
+    max-width: 12ch;
+}
+.prize__h em { font-style: italic; color: var(--cobalt); }
+.prize__p { font-size: 1.0625rem; color: var(--ink-soft); margin: 0 0 32px; max-width: 56ch; }
+.prize__laureates { list-style: none; padding: 0; margin: 0 0 32px; border-top: 1px solid var(--hairline); }
+.prize__laureates li {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--hairline);
+}
+.prize__laureates .mono { font-size: 1rem; font-weight: 600; color: var(--cobalt); letter-spacing: 0.02em; }
+.prize__laureates em { font-style: italic; color: var(--ink-muted); margin-left: 6px; }
+
+.prize__quote {
+    margin: 0 0 32px;
+    padding: 32px;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+}
+.prize__quote p {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0 0 16px;
+}
+.prize__quote cite { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--ink-muted); font-style: normal; text-transform: uppercase; }
+.prize__medal { width: 100%; max-width: 240px; height: auto; }
+
+.lectures-cta { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; }
+@media (max-width: 880px) { .lectures-cta { grid-template-columns: 1fr; align-items: start; } }
+.lectures-cta__h { font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -0.025em; margin: 16px 0 12px; max-width: 22ch; }
+.lectures-cta__p { color: rgba(255,255,255,0.78); max-width: 50ch; margin: 0; }
+</style>
+
+{% endblock %}

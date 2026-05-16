@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>http://127.0.0.1:8765/</loc>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8765/blog</loc>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8765/blog/2027-lorentz-workshop-selected</loc>
+    <lastmod>2026-05-16T08:23:18+00:00</lastmod>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8765/blog/flagship-2027-2028-call-open</loc>
+    <lastmod>2026-05-16T08:23:18+00:00</lastmod>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8765/blog/daan-frenkel-2024-alder-prize</loc>
+    <lastmod>2026-05-16T08:23:18+00:00</lastmod>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8765/blog/new-finland-node-accession</loc>
+    <lastmod>2026-05-16T08:23:18+00:00</lastmod>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8765/blog/mansigh-series-fall-2026</loc>
+    <lastmod>2026-05-16T08:23:18+00:00</lastmod>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8765/about</loc>
+    <lastmod>2026-05-16T08:23:18+00:00</lastmod>
+  </url>
+  <url>
+    <loc>http://127.0.0.1:8765/contact</loc>
+    <lastmod>2026-05-16T08:23:18+00:00</lastmod>
+  </url>
+</urlset>
